@@ -1,36 +1,57 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# SAO Alicization — Next.js Fan Site
 
-## Getting Started
+Fan-made tribute site for **Sword Art Online: Alicization — War of Underworld**, rebuilt with the **Next.js 16 App Router**, **React 19**, **TypeScript**, and **Tailwind CSS v4**.
 
-First, run the development server:
+## Stack
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+- **Next.js 16** — App Router, React Server Components by default
+- **React 19** — Concurrent features, modern hooks
+- **TypeScript 5**
+- **Tailwind CSS v4** — `@import "tailwindcss"` + `@theme inline`
+- **next/font/google** — Cinzel, Orbitron, Noto Sans JP
+- **No external UI library, no JS dependencies beyond React** — ~100% custom CSS
+
+## Project Structure
+
+```
+src/
+├── app/
+│   ├── layout.tsx       # Root layout, fonts, metadata
+│   ├── page.tsx         # Home page (composes section components)
+│   └── globals.css      # SAO theme, animations, responsive rules
+└── components/
+    ├── SiteHeader.tsx       # 'use client' — sticky nav, mobile toggle
+    ├── Hero.tsx             # 'use client' — particle background
+    ├── News.tsx             # server
+    ├── Story.tsx            # server
+    ├── Character.tsx        # server
+    ├── OnAir.tsx            # server
+    ├── Staff.tsx            # server
+    ├── Music.tsx            # server
+    ├── BluRay.tsx           # server
+    ├── Special.tsx          # server
+    ├── SiteFooter.tsx       # server
+    ├── BackToTop.tsx        # 'use client' — scroll position
+    └── RevealOnScroll.tsx   # 'use client' — IntersectionObserver fade-in
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Most sections render entirely on the server. Only the four pieces that need
+browser APIs (sticky-state header, particle generator, scroll position, and the
+IntersectionObserver reveal effect) are marked `"use client"`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Development
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm install   # already installed by create-next-app
+npm run dev   # http://localhost:3000
+npm run build # production build
+npm start     # serve production build
+npm run lint
+```
 
-## Learn More
+## Disclaimer
 
-To learn more about Next.js, take a look at the following resources:
+Non-commercial fan project for educational and demonstration purposes only.
+All names, characters, and trademarks are the property of their respective owners.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+> Original work © Reki Kawahara / KADOKAWA / SAO-A Project
